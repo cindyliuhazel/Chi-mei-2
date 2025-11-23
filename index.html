@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>115年台語羅馬字研習營報名表</title>
+    <!-- 引入 Google Fonts: Noto Sans TC -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <style>
+        /* 莫蘭迪色系定義 (Morandi Palette) */
+        :root {
+            --bg-color: #F0F2F0;          /* 淺灰背景 */
+            --card-bg: #FFFFFF;           /* 卡片白 */
+            --primary-color: #6D7F8B;     /* 莫蘭迪深灰藍 (標題/按鈕) */
+            --secondary-color: #8F9E8B;   /* 莫蘭迪鼠尾草綠 (強調) */
+            --accent-color: #B7AFA3;      /* 莫蘭迪暖卡其 (邊框/次要) */
+            --text-main: #4A4A4A;         /* 深灰文字 */
+            --text-light: #737373;        /* 淺灰文字 */
+            --danger-color: #C17F7F;      /* 莫蘭迪磚紅 (必填提示) */
+            --border-radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans TC', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        /* Header Section */
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 40px 20px;
+            background: var(--primary-color);
+            color: #fff;
+            border-radius: var(--border-radius);
+            box-shadow: 0 4px 15px rgba(109, 127, 139, 0.2);
+        }
+
+        header h1 {
+            margin: 0 0 10px 0;
+            font-weight: 700;
+            font-size: 1.8rem;
+            letter-spacing: 1px;
+        }
+
+        header p {
+            font-weight: 300;
+            opacity: 0.9;
+            margin: 0;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: var(--border-radius);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            margin-bottom: 25px;
+            border-top: 5px solid var(--secondary-color);
+        }
+
+        h2 {
+            color: var(--primary-color);
+            font-size: 1.4rem;
+            border-bottom: 1px solid var(--bg-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            margin-bottom: 20px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .info-item strong {
+            color: var(--secondary-color);
+            display: inline-block;
+            width: 60px;
+        }
+
+        /* Table Style */
+        .schedule-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+            font-size: 0.95rem;
+        }
+
+        .schedule-table th, .schedule-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .schedule-table th {
+            background-color: #F7F8F7;
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        /* Form Styles */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--text-main);
+        }
+
+        .required {
+            color: var(--danger-color);
+            margin-left: 4px;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--accent-color);
+            border-radius: 8px;
+            background-color: #FCFCFC;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+            color: var(--text-main);
+        }
+
+        input:focus, select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 5px;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+        }
+
+        .radio-option input, .checkbox-option input {
+            margin-right: 10px;
+            accent-color: var(--primary-color);
+            transform: scale(1.2);
+        }
+
+        .hint {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-top: 5px;
+            display: block;
+        }
+
+        /* Button */
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background-color: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.1s;
+        }
+
+        .btn-submit:hover {
+            background-color: #5a6a75;
+        }
+
+        .btn-submit:active {
+            transform: scale(0.98);
+        }
+        
+        /* Loading Overlay */
+        .loading-overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.8);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin-bottom: 10px;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--text-light);
+            margin-top: 40px;
+            border-top: 1px solid var(--accent-color);
+            padding-top: 20px;
+        }
+
+        /* RWD Adjustment */
+        @media (min-width: 600px) {
+            .info-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            .radio-group, .checkbox-group {
+                flex-direction: row;
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+            .phone-group {
+                display: flex;
+                gap: 15px;
+            }
+            .phone-group > div {
+                flex: 1;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Loading Overlay -->
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="spinner"></div>
+    <p>資料傳送中，請稍候...</p>
+</div>
+
+<div class="container">
+    <!-- 頁首：標題與宗旨 -->
+    <header>
+        <h1>115年台語羅馬字研習營</h1>
+        <p>院內同仁報名表 | 精進台語力，提升服務品質</p>
+    </header>
+
+    <!-- 活動資訊區塊 -->
+    <div class="card">
+        <h2>活動資訊</h2>
+        <div class="info-grid">
+            <div class="info-item">
+                <strong>目標</strong> 熟悉白話字拼字規則
+            </div>
+            <div class="info-item">
+                <strong>地點</strong> 552 會議室
+            </div>
+            <div class="info-item" style="grid-column: 1/-1;">
+                <strong>時間</strong> 115年 1/10(六) 與 1/17(六) 08:00-12:00 (共8小時)
+            </div>
+        </div>
+
+        <h3 style="font-size: 1.1rem; margin-top: 20px; color: var(--text-main);">課程場次 (兩場皆必修)</h3>
+        <div style="overflow-x: auto;">
+            <table class="schedule-table">
+                <thead>
+                    <tr>
+                        <th width="15%">日期</th>
+                        <th width="35%">主題</th>
+                        <th width="50%">講師</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1/10 (六)</td>
+                        <td>母音/子音/聲調<br>與拼字規則</td>
+                        <td>陳金花 <span style="font-size:0.85em; color:#888;">(成大台文系兼任助理教授/台灣羅馬字協會常務理事)</span></td>
+                    </tr>
+                    <tr>
+                        <td>1/17 (六)</td>
+                        <td>白話字簡史/拼字練習<br>成果檢測/Q&A</td>
+                        <td>蔣為文 <span style="font-size:0.85em; color:#888;">(成大台文系教授/台灣語文測驗中心主任)</span></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- 表單區 -->
+    <form id="registrationForm">
+        <!-- 第一部分：基本資料 -->
+        <div class="card">
+            <h2>一、基本資料</h2>
+            
+            <div class="form-group">
+                <label for="name">1. 姓名 <span class="required">*</span></label>
+                <input type="text" id="name" name="name" required placeholder="請輸入您的姓名">
+            </div>
+
+            <div class="form-group">
+                <label for="emp_id">2. 人事號 <span class="required">*</span></label>
+                <input type="text" id="emp_id" name="emp_id" required placeholder="如: A12345">
+            </div>
+
+            <div class="form-group">
+                <label for="dept">3. 單位/科別 <span class="required">*</span></label>
+                <input type="text" id="dept" name="dept" required placeholder="例: 內科部 加護病房">
+            </div>
+
+            <div class="form-group">
+                <label for="email">4. Email <span class="required">*</span></label>
+                <input type="email" id="email" name="email" required placeholder="將用於通知課程資訊">
+            </div>
+
+            <div class="form-group">
+                <label>5. 聯絡電話 (分機/手機擇一必填) <span class="required">*</span></label>
+                <div class="phone-group">
+                    <div>
+                        <input type="text" id="extension" name="extension" placeholder="分機">
+                    </div>
+                    <div>
+                        <input type="tel" id="mobile" name="mobile" placeholder="手機">
+                    </div>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>6. 職稱 (請單選) <span class="required">*</span></label>
+                <div class="radio-group">
+                    <label class="radio-option"><input type="radio" name="job_title" value="doctor" required> 醫師</label>
+                    <label class="radio-option"><input type="radio" name="job_title" value="nurse"> 醫護人員 (含護理師、專科護理師等)</label>
+                    <label class="radio-option"><input type="radio" name="job_title" value="med_tech"> 醫技人員 (含藥/檢/放/復健/營養等)</label>
+                    <label class="radio-option"><input type="radio" name="job_title" value="admin"> 行政人員</label>
+                    <label class="radio-option"><input type="radio" name="job_title" value="other"> 其他</label>
+                </div>
+            </div>
+        </div>
+
+        <!-- 第二部分：課程與程度確認 -->
+        <div class="card">
+            <h2>二、課程與程度確認</h2>
+
+            <div class="form-group">
+                <label>1. 課程出席確認 <span class="required">*</span></label>
+                <div class="checkbox-group">
+                    <label class="checkbox-option" style="align-items: flex-start;">
+                        <input type="checkbox" name="attendance_confirm" required>
+                        <span>我確認 1/10(六) 及 1/17(六) 兩場課程皆可全程參加 (共8小時)</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>2. 台語程度 (請單選，供講師參考) <span class="required">*</span></label>
+                <div class="radio-group" style="flex-direction: column;">
+                    <label class="radio-option"><input type="radio" name="level" value="level1" required> 完全初學者 (從零開始)</label>
+                    <label class="radio-option"><input type="radio" name="level" value="level2"> 聽懂但不太會講</label>
+                    <label class="radio-option"><input type="radio" name="level" value="level3"> 會講但不太會寫 (不熟悉羅馬字)</label>
+                    <label class="radio-option"><input type="radio" name="level" value="level4"> 會講也會寫 (有羅馬字基礎)</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>3. 參加動機 (可複選，至少擇一必填) <span class="required">*</span></label>
+                <div class="checkbox-group" style="flex-direction: column;">
+                    <label class="checkbox-option"><input type="checkbox" name="motivation" value="speaking"> 提升台語口語能力</label>
+                    <label class="checkbox-option"><input type="checkbox" name="motivation" value="writing"> 學習台語書寫 (羅馬字)</label>
+                    <label class="checkbox-option"><input type="checkbox" name="motivation" value="service"> 提升對台語病患的服務品質</label>
+                    <label class="checkbox-option"><input type="checkbox" name="motivation" value="culture"> 認識更多台語文化</label>
+                    <label class="checkbox-option"><input type="checkbox" name="motivation" value="other"> 其他</label>
+                </div>
+            </div>
+        </div>
+
+        <button type="submit" class="btn-submit">送出報名表</button>
+    </form>
+
+    <!-- 頁尾：聯絡資訊 -->
+    <footer>
+        <p>主辦單位：教學部</p>
+        <p>聯絡人：林淑雅 (分機 57438；信箱 mh90022@mail.chimei.org.tw)</p>
+    </footer>
+</div>
+
+<script>
+    // ******************************************************
+    // 已更新您的 Google Apps Script 部署網址
+    // ******************************************************
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbxqcL3uSnfjxNWxXWuwNwriJGxlzXib18jixdP6ZuYWrPMsIBWq0P2_UeFDsL7qm_JRlg/exec"; 
+
+    document.getElementById('registrationForm').addEventListener('submit', function(e) {
+        e.preventDefault(); // 防止表單直接跳轉
+
+        // 檢查電話欄位邏輯 (二擇一必填)
+        const ext = document.getElementById('extension').value;
+        const mobile = document.getElementById('mobile').value;
+        if (!ext && !mobile) {
+            alert("請填寫「分機」或「手機」，至少擇一！");
+            return;
+        }
+        
+        // 檢查動機欄位邏輯 (至少選一)
+        const motivations = document.querySelectorAll('input[name="motivation"]:checked');
+        if (motivations.length === 0) {
+            alert("請至少選擇一個「參加動機」！");
+            return;
+        }
+
+        // 顯示 Loading
+        document.getElementById('loadingOverlay').style.display = 'flex';
+
+        // 收集表單資料
+        const formData = new FormData(this);
+        const data = Object.fromEntries(formData.entries());
+        
+        // 處理多選 Checkbox (motivation)
+        // FormData 預設只會抓到最後一個值，所以要手動處理多選
+        data.motivation = Array.from(motivations).map(cb => cb.value);
+        
+        // 處理 Checkbox (attendance_confirm)
+        data.attendance_confirm = document.querySelector('input[name="attendance_confirm"]').checked;
+
+        // 使用 fetch 送出資料
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify(data),
+            mode: 'no-cors', // 重要：跨域請求設定，雖無法讀取回傳值，但能成功送出
+            headers: {
+                'Content-Type': 'text/plain;charset=utf-8',
+            },
+        })
+        .then(response => {
+            // 因 no-cors 模式，這裡無法準確判斷 status，通常視為成功
+            document.getElementById('loadingOverlay').style.display = 'none';
+            alert('報名成功！感謝您的填寫。');
+            document.getElementById('registrationForm').reset();
+            window.scrollTo(0, 0);
+        })
+        .catch(error => {
+            document.getElementById('loadingOverlay').style.display = 'none';
+            console.error('Error:', error);
+            alert('發生錯誤，請稍後再試，或聯繫主辦單位。');
+        });
+    });
+</script>
+
+</body>
+</html>
